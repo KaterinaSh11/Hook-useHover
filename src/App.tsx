@@ -1,11 +1,13 @@
 import './App.css'
+import { useHover } from './Hooks/useHover';
 
 function App() {
-  return (
-    <div>
-      <h1>Template</h1>
-    </div>
-  )
-}
+  const { hovered, ref } = useHover();
 
+  return (
+    <div ref={ref}>
+      {hovered ? 'На меня навели мышку' : 'Наведи мышкой на меня'}
+    </div>
+  );
+}
 export default App
